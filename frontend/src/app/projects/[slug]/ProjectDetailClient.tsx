@@ -1,48 +1,22 @@
 "use client";
-import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FaGithub, FaArrowLeft, FaEnvelope, FaInstagram, FaLinkedin, FaExternalLinkAlt } from "react-icons/fa";
 import type { Project } from "@/lib/types";
 
 export default function ProjectDetailClient({ project }: { project: Project }) {
   const router = useRouter();
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
-  const rafRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    const handleMouse = (e: MouseEvent) => {
-      if (rafRef.current) return;
-      rafRef.current = requestAnimationFrame(() => {
-        setMousePos({ x: e.clientX, y: e.clientY });
-        rafRef.current = null;
-      });
-    };
-    window.addEventListener("mousemove", handleMouse, { passive: true });
-    return () => {
-      window.removeEventListener("mousemove", handleMouse);
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
-    };
-  }, []);
 
   return (
-    <main className="min-h-screen bg-[#030303] text-white selection:bg-red-600 overflow-x-hidden relative lg:cursor-none [touch-action:pan-y_pinch-zoom]">
-      {/*CUSTOM CURSOR*/}
-      <motion.div
-        animate={{ x: mousePos.x - 10, y: mousePos.y - 10 }}
-        transition={{ type: "spring", damping: 35, stiffness: 250, mass: 0.5 }}
-        className="fixed top-0 left-0 w-6 h-6 border border-red-600 rounded-full z-[999] pointer-events-none hidden lg:block mix-blend-difference"
-      />
-
+    <main className="min-h-screen bg-[#030303] text-white selection:bg-red-600 overflow-x-hidden relative [touch-action:pan-y_pinch-zoom]">
       {/* BACKGROUND AMBIENCE */}
       <div className="fixed inset-0 z-0">
         <div className="absolute top-[-5%] right-[-5%] w-[300px] md:w-[600px] h-[300px] md:h-[600px] bg-red-600/10 blur-[120px] rounded-full animate-pulse" />
         <div className="absolute bottom-[-5%] left-[-5%] w-[200px] md:w-[400px] h-[200px] md:h-[400px] bg-red-900/10 blur-[100px] rounded-full" />
       </div>
 
-      <div className="relative z-10">
+      <div className="relative z-10 pt-16 md:pt-20">
         {/* NAV BAR */}
         <nav className="p-6 md:p-10 flex justify-between items-center sticky top-0 bg-black/40 backdrop-blur-xl z-50">
           <motion.button
@@ -53,15 +27,6 @@ export default function ProjectDetailClient({ project }: { project: Project }) {
             <FaArrowLeft size={14} />
             <span className="hidden sm:inline">Back</span>
           </motion.button>
-          <Link href="/" aria-label="M Fajri Ramadhan — Home" className="opacity-70 hover:opacity-100 transition-opacity">
-            <Image
-              src="/aset/logoportfolio.png"
-              alt="M Fajri Ramadhan"
-              width={32}
-              height={31}
-              className="h-7 w-auto"
-            />
-          </Link>
         </nav>
 
         {/* 3. HERO SECTION */}

@@ -7,14 +7,18 @@ class MediaUrl
     /**
      * Convert a stored media path into a public URL.
      *
-     * Absolute URLs and Next.js public paths (e.g. "/aset/foo.png") are kept
-     * as-is. Relative paths returned by Storage::put() are served from the
-     * Laravel public disk.
+     * Stored files resolve to a root-relative "/storage/..." path so they work
+     * same-origin behind the frontend proxy (no mixed-content on HTTPS).
+     * External absolute URLs and Next.js public paths are kept as-is.
      */
     public static function toUrl(?string $path): string
     {
         if ($path === null || $path === '') {
             return '';
+        }
+
+        if (preg_match('#^https?://[^/]+(/storage/.+)$#i', $path, $matches) === 1) {
+            return $matches[1];
         }
 
         if (preg_match('#^https?://#i', $path) === 1) {
@@ -25,6 +29,6 @@ class MediaUrl
             return $path;
         }
 
-        return asset('storage/'.$path);
+        return '/storage/'.$path;
     }
 }
